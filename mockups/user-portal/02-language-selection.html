@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Selection - SpeakUp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #333;
+            font-weight: 400;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .languages-grid::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .languages-grid::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .languages-grid::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .languages-grid::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .language-btn {
+            padding: 20px;
+            background: #0D5249;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .language-btn:hover {
+            background: #0a3d36;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(13, 82, 73, 0.3);
+        }
+
+        .language-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Select the language in which you want to leave your message</h1>
+        </div>
+
+        <div class="languages-grid">
+            <button class="language-btn">English - English</button>
+            <button class="language-btn">Afrikaans - Afrikaans</button>
+            <button class="language-btn">Albanian - Shqip</button>
+            <button class="language-btn">Arabic - العربية</button>
+            <button class="language-btn">Armenian - Հայերեն</button>
+            <button class="language-btn">Azeri - Türkcə</button>
+            <button class="language-btn">Basque - Euskara</button>
+            <button class="language-btn">Bengali - বাংলা</button>
+            <button class="language-btn">Bosnian - Bosanski jezik</button>
+            <button class="language-btn">Bulgarian - български език</button>
+            <button class="language-btn">Burmese - မြန်မာ</button>
+            <button class="language-btn">Cantonese - 粵語</button>
+            <button class="language-btn">Chinese - 中文</button>
+            <button class="language-btn">Croatian - Hrvatski</button>
+            <button class="language-btn">Czech - Čeština</button>
+            <button class="language-btn">Danish - Dansk</button>
+            <button class="language-btn">Dutch - Nederlands</button>
+            <button class="language-btn">Filipino - Tagalog</button>
+            <button class="language-btn">Finnish - Suomi</button>
+            <button class="language-btn">French - Français</button>
+            <button class="language-btn">German - Deutsch</button>
+            <button class="language-btn">Greek - Ελληνικά</button>
+            <button class="language-btn">Hebrew - עברית</button>
+            <button class="language-btn">Hindi - हिन्दी</button>
+            <button class="language-btn">Hungarian - Magyar</button>
+            <button class="language-btn">Indonesian - Bahasa Indonesia</button>
+            <button class="language-btn">Italian - Italiano</button>
+            <button class="language-btn">Japanese - 日本語</button>
+            <button class="language-btn">Korean - 한국어</button>
+            <button class="language-btn">Malay - Bahasa Melayu</button>
+            <button class="language-btn">Norwegian - Norsk</button>
+            <button class="language-btn">Persian - فارسی</button>
+            <button class="language-btn">Polish - Polski</button>
+            <button class="language-btn">Portuguese - Português</button>
+            <button class="language-btn">Romanian - Română</button>
+            <button class="language-btn">Russian - Русский</button>
+            <button class="language-btn">Serbian - Српски</button>
+            <button class="language-btn">Spanish - Español</button>
+            <button class="language-btn">Swedish - Svenska</button>
+            <button class="language-btn">Thai - ไทย</button>
+            <button class="language-btn">Turkish - Türkçe</button>
+            <button class="language-btn">Ukrainian - Українська</button>
+            <button class="language-btn">Urdu - اردو</button>
+            <button class="language-btn">Vietnamese - Tiếng Việt</button>
+        </div>
+    </div>
+</body>
+</html>

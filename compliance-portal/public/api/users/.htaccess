@@ -1,0 +1,16 @@
+RewriteEngine On
+
+# Allow DELETE method
+<Limit DELETE>
+    Order allow,deny
+    Allow from all
+</Limit>
+
+# Handle DELETE requests
+RewriteCond %{REQUEST_METHOD} ^(DELETE|PUT|PATCH)$
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Route all requests to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]

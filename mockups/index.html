@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeakUp - Visual Mockups Index</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            font-size: 32px;
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .mockup-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            background: #f9f9f9;
+        }
+
+        .mockup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #0D5249;
+        }
+
+        .mockup-preview {
+            height: 200px;
+            background: linear-gradient(135deg, #0D5249 0%, #17a89a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .mockup-info {
+            padding: 20px;
+        }
+
+        .mockup-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .mockup-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .mockup-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #0D5249;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .mockup-link:hover {
+            background: #0a3d36;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            opacity: 0.8;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .mockup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SpeakUp Visual Mockups</h1>
+            <p>Speak Up Platform - Whistleblowing Platform Design Layouts</p>
+        </div>
+
+        <!-- User Portal Section -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-icon">👤</span>
+                User Portal
+            </h2>
+            <p class="section-description">
+                The user portal allows anonymous whistleblowers to submit reports, track their status, and communicate with the compliance team securely.
+            </p>
+            <div class="mockup-grid">
+                <div class="mockup-card">
+                    <div class="mockup-preview">🏠</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">01. Landing Page</div>
+                        <div class="mockup-description">
+                            Main entry point with options to create a new report or log in to check existing reports.
+                        </div>
+                        <a href="user-portal/01-landing-page.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+
+                <div class="mockup-card">
+                    <div class="mockup-preview">🌍</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">02. Language Selection</div>
+                        <div class="mockup-description">
+                            Multi-language support with 40+ languages for global accessibility.
+                        </div>
+                        <a href="user-portal/02-language-selection.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+
+                <div class="mockup-card">
+                    <div class="mockup-preview">🔐</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">03. Create Credentials</div>
+                        <div class="mockup-description">
+                            Anonymous report number generation and secure password creation with strong password suggestions.
+                        </div>
+                        <a href="user-portal/03-create-credentials.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+
+                <div class="mockup-card">
+                    <div class="mockup-preview">📝</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">04. New Report Form</div>
+                        <div class="mockup-description">
+                            Multi-step form to collect detailed information about the incident being reported.
+                        </div>
+                        <a href="user-portal/04-new-report-form.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+
+                <div class="mockup-card">
+                    <div class="mockup-preview">✅</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">05. Submission Success</div>
+                        <div class="mockup-description">
+                            Confirmation page with report number and optional email notification signup.
+                        </div>
+                        <a href="user-portal/05-submission-success.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+
+                <div class="mockup-card">
+                    <div class="mockup-preview">🔑</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">06. Login Page</div>
+                        <div class="mockup-description">
+                            Secure login for users to check their report status using report number and password.
+                        </div>
+                        <a href="user-portal/06-login.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compliance Portal Section -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-icon">🛡️</span>
+                Compliance Portal
+            </h2>
+            <p class="section-description">
+                The compliance portal is designed for internal compliance teams to manage, investigate, and respond to whistleblowing reports.
+            </p>
+            <div class="mockup-grid">
+                <div class="mockup-card">
+                    <div class="mockup-preview">📊</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">01. Compliance Dashboard</div>
+                        <div class="mockup-description">
+                            Overview dashboard with statistics, recent reports, and quick access to key features.
+                        </div>
+                        <a href="compliance-portal/01-compliance-dashboard.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+
+                <div class="mockup-card">
+                    <div class="mockup-preview">📋</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">02. Report Details</div>
+                        <div class="mockup-description">
+                            Detailed view of individual reports with tabs for overview, evidence, messages, timeline, and internal notes.
+                        </div>
+                        <a href="compliance-portal/02-report-details.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+
+                <div class="mockup-card">
+                    <div class="mockup-preview">🛠️</div>
+                    <div class="mockup-info">
+                        <div class="mockup-title">03. Form Builder</div>
+                        <div class="mockup-description">
+                            Drag-and-drop form builder for admins to create, modify, and manage report questions dynamically.
+                        </div>
+                        <a href="compliance-portal/03-form-builder.html" class="mockup-link">View Mockup →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Information -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-icon">⚙️</span>
+                Technical Stack
+            </h2>
+            <p class="section-description">
+                <strong>Architecture:</strong> Microservices (Frontend + Backend + Database)<br>
+                <strong>Technology:</strong> PHP for both frontend and backend<br>
+                <strong>API:</strong> RESTful API architecture<br>
+                <strong>Database:</strong> PostgreSQL<br>
+                <strong>Security:</strong> Anonymous reporting, encrypted credentials, secure messaging
+            </p>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-icon">🚀</span>
+                Next Steps
+            </h2>
+            <div class="section-description">
+                <ol style="margin-left: 20px; line-height: 2;">
+                    <li>Review all mockup designs and provide feedback</li>
+                    <li>Approve or request modifications to layouts</li>
+                    <li>Define database schema in detail</li>
+                    <li>Create complete API specification document</li>
+                    <li>Set up project folder structure</li>
+                    <li>Begin implementation phase</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Created for <strong>Speak Up Platform - Whistleblowing Platform</strong></p>
+            <p style="margin-top: 10px; font-size: 14px;">Powered by <a href="#">SpeakUp</a></p>
+        </div>
+    </div>
+</body>
+</html>

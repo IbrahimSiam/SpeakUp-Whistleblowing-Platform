@@ -1,0 +1,20 @@
+{
+    "name": "speakup/file-service",
+    "description": "File Service for SpeakUp Whistleblowing Platform",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "slim/slim": "^4.12",
+        "slim/psr7": "^1.6",
+        "vlucas/phpdotenv": "^5.5",
+        "microsoft/azure-storage-blob": "^1.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

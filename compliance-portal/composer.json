@@ -1,0 +1,8 @@
+{
+    "name": "speakup/compliance-portal",
+    "description": "SpeakUp Compliance Portal",
+    "require": {
+        "php": ">=8.0",
+        "dompdf/dompdf": "^2.0"
+    }
+}

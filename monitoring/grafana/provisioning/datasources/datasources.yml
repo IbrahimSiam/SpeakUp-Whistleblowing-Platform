@@ -1,0 +1,29 @@
+# Grafana Datasource Provisioning
+# This file automatically configures Prometheus as a datasource when Grafana starts
+
+apiVersion: 1
+
+datasources:
+  # Prometheus datasource
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+    jsonData:
+      httpMethod: POST
+      # Enable Prometheus query features
+      manageAlerts: false
+      prometheusType: Prometheus
+      prometheusVersion: 2.45.0
+      # Cache settings
+      cacheLevel: 'High'
+      # Timeout settings
+      timeout: 60
+      # Query timeout
+      queryTimeout: 60s
+      # Enable incremental queries for better performance
+      incrementalQuerying: true
+      incrementalQueryOverlapWindow: 10m
+    version: 1

@@ -1,0 +1,476 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: speakup-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-SecurePassword123!ChangeThis}
+      POSTGRES_DB: ${POSTGRES_DB:-speakup}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    networks:
+      - speakup-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Gateway (Nginx) - Disabled: Services communicate directly
+  # api-gateway:
+  #   build:
+  #     context: ./api-gateway
+  #     dockerfile: Dockerfile
+  #   container_name: speakup-api-gateway
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   depends_on:
+  #     - auth-service
+  #     - report-service
+  #     - messaging-service
+  #     - file-service
+  #     - notification-service
+  #     - analytics-service
+  #     - user-management-service
+  #     - settings-service
+  #     - form-builder-service
+  #   networks:
+  #     - speakup-network
+  #   volumes:
+  #     - ./api-gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+
+  # Auth Service
+  auth-service:
+    build:
+      context: ./services/auth
+      dockerfile: Dockerfile
+    container_name: speakup-auth-service
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: auth_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-3600}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/auth:/var/www/html
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Report Service
+  report-service:
+    build:
+      context: ./services/report
+      dockerfile: Dockerfile
+    container_name: speakup-report-service
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: report_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+      AUTH_SERVICE_URL: http://auth-service:3001
+      FORM_BUILDER_SERVICE_URL: http://form-builder-service:3009
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/report:/var/www/html
+
+  # Messaging Service
+  messaging-service:
+    build:
+      context: ./services/messaging
+      dockerfile: Dockerfile
+    container_name: speakup-messaging-service
+    restart: unless-stopped
+    ports:
+      - "3003:3003"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: message_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+      AUTH_SERVICE_URL: http://auth-service:3001
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/messaging:/var/www/html
+
+  # File Service
+  file-service:
+    build:
+      context: ./services/file-service
+      dockerfile: Dockerfile
+    container_name: speakup-file-service
+    restart: unless-stopped
+    ports:
+      - "3004:3004"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: file_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+      STORAGE_TYPE: ${STORAGE_TYPE:-local}
+      STORAGE_PATH: /var/data/uploads
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE:-10485760}
+      # Azure Blob Storage
+      AZURE_STORAGE_USE_BLOB: ${AZURE_STORAGE_USE_BLOB:-false}
+      AZURE_STORAGE_ACCOUNT_NAME: ${AZURE_STORAGE_ACCOUNT_NAME}
+      AZURE_STORAGE_ACCOUNT_KEY: ${AZURE_STORAGE_ACCOUNT_KEY}
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING}
+      AZURE_STORAGE_CONTAINER_UPLOADS: ${AZURE_STORAGE_CONTAINER_UPLOADS:-report-uploads}
+      AZURE_STORAGE_CONTAINER_EVIDENCE: ${AZURE_STORAGE_CONTAINER_EVIDENCE:-evidence-files}
+      STORAGE_FALLBACK_LOCAL: ${STORAGE_FALLBACK_LOCAL:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/file-service:/var/www/html
+      - file-storage:/var/data/uploads
+
+  # Notification Service
+  notification-service:
+    build:
+      context: ./services/notification
+      dockerfile: Dockerfile
+    container_name: speakup-notification-service
+    restart: unless-stopped
+    ports:
+      - "3005:3005"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: notification_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME}
+      SMTP_AUTH: ${SMTP_AUTH:-true}
+      SMTP_SECURE: ${SMTP_SECURE:-tls}
+      SMTP_ENCRYPTION: ${SMTP_ENCRYPTION:-tls}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/notification:/var/www/html
+
+  # Analytics Service
+  analytics-service:
+    build:
+      context: ./services/analytics-service
+      dockerfile: Dockerfile
+    container_name: speakup-analytics-service
+    restart: unless-stopped
+    ports:
+      - "3006:3006"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/analytics-service:/var/www/html
+
+  # User Management Service
+  user-management-service:
+    build:
+      context: ./services/user-management
+      dockerfile: Dockerfile
+    container_name: speakup-user-management-service
+    restart: unless-stopped
+    ports:
+      - "3007:3007"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: auth_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+      AUTH_SERVICE_URL: http://auth-service:3001
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/user-management:/var/www/html
+
+  # Settings Service
+  settings-service:
+    build:
+      context: ./services/settings-service
+      dockerfile: Dockerfile
+    container_name: speakup-settings-service
+    restart: unless-stopped
+    ports:
+      - "3008:3008"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: settings_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/settings-service:/var/www/html
+
+  # Form Builder Service
+  form-builder-service:
+    build:
+      context: ./services/form-builder
+      dockerfile: Dockerfile
+    container_name: speakup-form-builder-service
+    restart: unless-stopped
+    ports:
+      - "3009:3009"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: form_db
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-3600}
+      AUTH_SERVICE_URL: http://auth-service:3001
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - speakup-network
+    volumes:
+      - ./services/form-builder:/var/www/html
+
+  # User Portal (Frontend)
+  user-portal:
+    build:
+      context: ./user-portal
+      dockerfile: Dockerfile
+    container_name: speakup-user-portal
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:3001
+      REPORT_SERVICE_URL: http://report-service:3002
+    depends_on:
+      - auth-service
+      - report-service
+    networks:
+      - speakup-network
+    volumes:
+      - ./user-portal:/var/www/html
+
+  # Compliance Portal (Frontend)
+  compliance-portal:
+    build:
+      context: ./compliance-portal
+      dockerfile: Dockerfile
+    container_name: speakup-compliance-portal
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:3001
+      REPORT_SERVICE_URL: http://report-service:3002
+      ANALYTICS_SERVICE_URL: http://analytics-service:3006
+      USER_MANAGEMENT_SERVICE_URL: http://user-management-service:3007
+    depends_on:
+      - auth-service
+      - report-service
+      - analytics-service
+    networks:
+      - speakup-network
+    volumes:
+      - ./compliance-portal:/var/www/html
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: speakup-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - nginx-logs:/var/log/nginx
+    depends_on:
+      - user-portal
+      - compliance-portal
+    networks:
+      - speakup-network
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================================
+  # MONITORING STACK
+  # ============================================================================
+
+  # Prometheus - Metrics collection and storage
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: speakup-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - /mnt/monitoring-data/prometheus-data:/prometheus
+    networks:
+      - speakup-network
+    depends_on:
+      - cadvisor
+      - node-exporter
+
+  # Grafana - Visualization and dashboards
+  grafana:
+    image: grafana/grafana:latest
+    container_name: speakup-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SERVER_ROOT_URL=${GRAFANA_PROTOCOL:-http}://${GRAFANA_DOMAIN:-localhost:3000}
+      - GF_SERVER_DOMAIN=${GRAFANA_DOMAIN:-localhost}
+      - GF_INSTALL_PLUGINS=
+    volumes:
+      - /mnt/monitoring-data/grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    networks:
+      - speakup-network
+    depends_on:
+      - prometheus
+
+  # cAdvisor - Container metrics exporter
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: speakup-cadvisor
+    restart: unless-stopped
+    ports:
+      - "8082:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    devices:
+      - /dev/kmsg
+    privileged: true
+    networks:
+      - speakup-network
+
+  # Node Exporter - System metrics exporter
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: speakup-node-exporter
+    restart: unless-stopped
+    ports:
+      - "9100:9100"
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+      - '--path.rootfs=/rootfs'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    networks:
+      - speakup-network
+
+  # Portainer - Container Management
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: speakup-portainer
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer-data:/data
+    networks:
+      - speakup-network
+
+networks:
+  speakup-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  file-storage:
+  nginx-logs:
+  portainer-data:

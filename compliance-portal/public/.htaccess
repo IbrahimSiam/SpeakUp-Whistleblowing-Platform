@@ -1,0 +1,29 @@
+RewriteEngine On
+
+# Route API requests to appropriate handlers (before file check)
+RewriteRule ^api/users/?$ /api/users/index.php [QSA,L]
+RewriteRule ^api/users/(.+)$ /api/users/index.php [QSA,L]
+RewriteRule ^api/roles/?$ /api/roles/index.php [QSA,L]
+RewriteRule ^api/roles/(.+)$ /api/roles/index.php [QSA,L]
+
+RewriteRule ^api/forms/?$ /api/forms/index.php [QSA,L]
+RewriteRule ^api/forms/(.+)$ /api/forms/index.php [QSA,L]
+
+# Company API proxy - route /api/companies.php/123 to /api/companies.php
+RewriteCond %{REQUEST_URI} ^/api/companies\.php/[0-9]+$
+RewriteRule ^api/companies\.php/([0-9]+)$ /api/companies.php?id=$1 [QSA,L]
+
+# Allow access to actual files and directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Allow all HTTP methods
+<Limit GET POST PUT PATCH DELETE OPTIONS>
+    Order allow,deny
+    Allow from all
+</Limit>
+
+# Handle OPTIONS requests for CORS
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]

@@ -1,0 +1,32 @@
+# SpeakUp Platform - Git Ignore File
+# Configuration for open-source repository
+
+# Composer dependencies
+vendor/
+composer.lock
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+tmp/
+
+# Environment files (contain secrets - never commit)
+.env
+.env.local
+.env.production
+
+# Docker override (for local customization)
+docker-compose.override.yml

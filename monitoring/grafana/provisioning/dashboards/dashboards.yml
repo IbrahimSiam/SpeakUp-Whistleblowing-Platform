@@ -1,0 +1,17 @@
+# Grafana Dashboard Provisioning
+# This file tells Grafana to automatically load dashboards from the specified path
+
+apiVersion: 1
+
+providers:
+  # Load dashboards from the dashboards directory
+  - name: 'SpeakUp Monitoring Dashboards'
+    orgId: 1
+    folder: 'SpeakUp'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false
